@@ -284,6 +284,7 @@
     const heroBrand = document.querySelector('.hero-brand');
 
     function resetLogoMotion() {
+      heroBrand.classList.remove('is-tracking-pointer');
       heroBrand.style.removeProperty('--hero-logo-transform');
     }
 
@@ -303,6 +304,7 @@
       const translateX = horizontal * 6;
       const translateY = -8 + vertical * 5;
       const rotation = horizontal * 3;
+      heroBrand.classList.add('is-tracking-pointer');
       heroBrand.style.setProperty('--hero-logo-transform',
         `translate(${translateX}px, ${translateY}px) scale(1.04) rotate(${rotation}deg)`);
     }

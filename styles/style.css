@@ -91,6 +91,10 @@ body {
     transform: var(--hero-logo-transform, none);
     transition: transform 0.2s ease-out;
   }
+
+  .hero-brand.is-tracking-pointer .hero-brand-visual {
+    transition-duration: 0s;
+  }
 }
 
 .hero-release-badge {
