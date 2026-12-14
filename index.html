@@ -279,6 +279,39 @@
       </nav>
     </footer>
   </main>
+
+  <script>
+    const heroBrand = document.querySelector('.hero-brand');
+
+    function resetLogoMotion() {
+      heroBrand.style.removeProperty('--hero-logo-transform');
+    }
+
+    function followLogoPointer(event) {
+      if (event.pointerType !== 'mouse') return;
+
+      // Measure the fixed wrapper so the moving artwork does not shift the hover area.
+      const bounds = heroBrand.getBoundingClientRect();
+      const horizontal = 2 * (event.clientX - bounds.left) / bounds.width - 1;
+      const vertical = 2 * (event.clientY - bounds.top) / bounds.height - 1;
+
+      if (Math.abs(horizontal) > 1 || Math.abs(vertical) > 1) {
+        resetLogoMotion();
+        return;
+      }
+
+      const translateX = horizontal * 6;
+      const translateY = -8 + vertical * 5;
+      const rotation = horizontal * 3;
+      heroBrand.style.setProperty('--hero-logo-transform',
+        `translate(${translateX}px, ${translateY}px) scale(1.04) rotate(${rotation}deg)`);
+    }
+
+    heroBrand.addEventListener('pointerenter', followLogoPointer);
+    heroBrand.addEventListener('pointermove', followLogoPointer);
+    heroBrand.addEventListener('pointerleave', resetLogoMotion);
+    heroBrand.addEventListener('pointercancel', resetLogoMotion);
+  </script>
 </body>
 
 </html>

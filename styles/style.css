@@ -86,22 +86,11 @@ body {
   position: relative;
 }
 
-@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+@media (prefers-reduced-motion: no-preference) {
   .hero-brand-visual {
-    transition: transform 0.25s ease;
+    transform: var(--hero-logo-transform, none);
+    transition: transform 0.2s ease-out;
   }
-
-  .hero-brand:hover .hero-brand-visual {
-    transform: translateY(-8px) scale(1.04);
-    animation: iconWiggle 0.5s ease;
-  }
-}
-
-@keyframes iconWiggle {
-  0%, 100% { rotate: 0deg; }
-  25% { rotate: -1deg; }
-  50% { rotate: 1deg; }
-  75% { rotate: -0.5deg; }
 }
 
 .hero-release-badge {
